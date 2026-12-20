@@ -176,6 +176,26 @@
             android:checked="true"
             android:text="Root দিয়ে স্ক্রিন ওয়েক ও কিগার্ড ডিসমিস চেষ্টা করুন" />
 
+        <CheckBox
+            android:id="@+id/cbEnablePinUnlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:text="লক থাকলে Root দিয়ে PIN আনলক করুন" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etUnlockPin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ফোনের PIN (শুধু ফোনেই সেভ থাকবে)"
+                android:inputType="numberPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <Button
             android:id="@+id/btnSchedule"
             android:layout_width="match_parent"

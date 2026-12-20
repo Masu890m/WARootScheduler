@@ -34,6 +34,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnClearImage: Button
     private lateinit var tvSelectedDateTime: TextView
     private lateinit var cbUseRootWake: CheckBox
+    private lateinit var cbEnablePinUnlock: CheckBox
+    private lateinit var etUnlockPin: TextInputEditText
     private lateinit var adapter: ScheduledAdapter
 
     private val selectedCalendar = Calendar.getInstance()
@@ -72,6 +74,10 @@ class MainActivity : AppCompatActivity() {
         btnClearImage = findViewById(R.id.btnClearImage)
         tvSelectedDateTime = findViewById(R.id.tvSelectedDateTime)
         cbUseRootWake = findViewById(R.id.cbUseRootWake)
+        cbEnablePinUnlock = findViewById(R.id.cbEnablePinUnlock)
+        etUnlockPin = findViewById(R.id.etUnlockPin)
+        cbEnablePinUnlock.isChecked = MessageStore.isPinUnlockEnabled(this)
+        etUnlockPin.setText(MessageStore.getUnlockPin(this))
 
         val rv = findViewById<RecyclerView>(R.id.rvScheduled)
         rv.layoutManager = LinearLayoutManager(this)
@@ -194,6 +200,7 @@ class MainActivity : AppCompatActivity() {
             useRootWake = cbUseRootWake.isChecked,
             imageUri = selectedImageUri?.toString()
         )
+        MessageStore.savePinSettings(this, cbEnablePinUnlock.isChecked, etUnlockPin.text?.toString().orEmpty())
         MessageStore.add(this, item)
         AlarmScheduler.schedule(this, item)
         etMessage.setText("")

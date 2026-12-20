@@ -7,6 +7,8 @@ object MessageStore {
     private const val PREF_NAME = "wa_root_scheduler_prefs"
     private const val KEY_MESSAGES = "scheduled_messages"
     private const val KEY_ACTIVE_ID = "active_job_id"
+    private const val KEY_UNLOCK_PIN = "unlock_pin"
+    private const val KEY_PIN_ENABLED = "pin_unlock_enabled"
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -73,4 +75,17 @@ object MessageStore {
         val p = prefs(context)
         return if (p.contains(KEY_ACTIVE_ID)) p.getLong(KEY_ACTIVE_ID, -1L).takeIf { it > 0 } else null
     }
+
+    fun savePinSettings(context: Context, enabled: Boolean, pin: String) {
+        prefs(context).edit()
+            .putBoolean(KEY_PIN_ENABLED, enabled)
+            .putString(KEY_UNLOCK_PIN, pin.filter { it.isDigit() })
+            .apply()
+    }
+
+    fun isPinUnlockEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_PIN_ENABLED, false)
+
+    fun getUnlockPin(context: Context): String =
+        prefs(context).getString(KEY_UNLOCK_PIN, "") ?: ""
 }

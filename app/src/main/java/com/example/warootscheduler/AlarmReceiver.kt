@@ -25,7 +25,8 @@ class AlarmReceiver : BroadcastReceiver() {
 
         try {
             if (msg.useRootWake) {
-                RootHelper.wakeDevice()
+                val pin = if (MessageStore.isPinUnlockEnabled(context)) MessageStore.getUnlockPin(context) else null
+                RootHelper.wakeDevice(pin)
                 Thread.sleep(800)
             }
 

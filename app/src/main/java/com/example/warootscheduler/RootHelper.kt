@@ -29,8 +29,22 @@ object RootHelper {
         }
     }
 
-    fun wakeDevice() {
+    fun wakeDevice(pin: String? = null) {
         runSuCommand("input keyevent KEYCODE_WAKEUP")
+        Thread.sleep(500)
         runSuCommand("wm dismiss-keyguard")
+        if (!pin.isNullOrBlank()) {
+            // Swipe up to open PIN pad on locked screens
+            runSuCommand("input swipe 540 1800 540 600 300")
+            Thread.sleep(600)
+            // Keep only digits for safety against shell injection
+            val safePin = pin.filter { it.isDigit() }
+            if (safePin.isNotEmpty()) {
+                runSuCommand("input text $safePin")
+                Thread.sleep(250)
+                runSuCommand("input keyevent 66")
+                Thread.sleep(900)
+            }
+        }
     }
 }
