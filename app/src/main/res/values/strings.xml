@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WA Root Scheduler</string>
+    <string name="accessibility_description">Automatically opens the scheduled WhatsApp chat or group, types the message, and taps Send.</string>
+</resources>
